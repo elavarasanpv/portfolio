@@ -1,8 +1,8 @@
 # Elavarasan P — Portfolio
 
-Personal portfolio of a Lead Frontend Engineer. Live WebGL fluid background that reacts to the cursor, case studies with an interactive pipeline, light and dark themes.
+Personal portfolio of a Lead Frontend Engineer. Sketchbook theme: the cursor is a pencil that draws across the page, borders are hand-inked with SVG filters, strokes draw themselves as you scroll, and case studies include an interactive pipeline. Paper and blackboard themes.
 
-**Stack:** React 19 · TypeScript · Vite · Motion · WebGL (hand-written GLSL shader)
+**Stack:** React 19 · TypeScript · Vite · Motion · SVG filters · Canvas 2D
 
 ## Run locally
 
@@ -23,9 +23,8 @@ All text lives in [`src/data.ts`](src/data.ts): profile links, projects and case
 
 ## Accessibility
 
-- Respects `prefers-reduced-motion` (fluid renders one still frame, text rotation stops)
+- Respects `prefers-reduced-motion` (pencil trail and text rotation turn off)
 - Keyboard-navigable case-study dialogs with focus return and Escape to close
-- Falls back to a CSS gradient when WebGL is unavailable
 
 ## Deploy
 

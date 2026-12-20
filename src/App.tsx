@@ -1,27 +1,21 @@
-import { useEffect, useState, type PointerEvent } from "react"
+import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { FluidCanvas } from "./components/FluidCanvas"
+import { PencilCanvas } from "./components/PencilCanvas"
 import { CaseStudy } from "./components/CaseStudy"
+import { Arrow, Circled, Hatch, SketchDefs, Squiggle, Star, Underline } from "./components/Sketch"
 import { experience, profile, projects, skills, type Project } from "./data"
 
-type Theme = "dark" | "light"
+type Theme = "light" | "dark"
 
-const WORDS = ["interfaces", "design systems", "micro-frontends", "AI products"]
+const WORDS = ["design systems", "micro-frontends", "AI products", "fast interfaces"]
+const TILTS = [-0.6, 0.5, -0.3, 0.4, -0.5, 0.3]
+const YEAR = new Date().getFullYear()
 
 function initialTheme(): Theme {
   const saved = localStorage.getItem("theme")
-  if (saved === "dark" || saved === "light") return saved
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"
+  return saved === "dark" || saved === "light" ? saved : "light"
 }
 
-/** Cards light up where the cursor is: the glow position is two CSS variables. */
-function trackGlow(e: PointerEvent<HTMLElement>) {
-  const r = e.currentTarget.getBoundingClientRect()
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`)
-  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`)
-}
-
-const YEAR = new Date().getFullYear()
 const ease = [0.22, 1, 0.36, 1] as const
 const reveal = {
   initial: { opacity: 0, y: 24 },
@@ -48,91 +42,132 @@ export default function App() {
 
   return (
     <>
-      <FluidCanvas theme={theme} />
+      <SketchDefs />
+      <PencilCanvas />
 
       <a className="skip" href="#work">
         Skip to work
       </a>
 
-      <header className="nav">
+      <header className="top">
         <a href="#top" className="brand" aria-label="Home">
-          EP<span>.</span>
+          <svg viewBox="0 0 48 40" aria-hidden="true">
+            <path d="M8 31 C 4 31, 4 25, 9 22 L 21 7 C 23 4, 26 4, 28 7 L 40 22 C 44 26, 43 31, 39 31 Z" />
+          </svg>
+          <i />
+        </a>
+        <a className="mail" href={`mailto:${profile.email}`}>
+          {profile.email}
         </a>
         <nav aria-label="Sections">
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
+          <a href="#skills">Toolkit</a>
           <a href="#contact">Contact</a>
         </nav>
         <button
-          className="theme-toggle"
+          className="theme-toggle rough"
           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          aria-label={`Switch to ${theme === "dark" ? "paper" : "blackboard"} theme`}
         >
-          <span className={`orb ${theme}`} />
+          {theme === "dark" ? "☀" : "☾"}
         </button>
       </header>
 
       <main id="top">
         <section className="hero">
-          <motion.p className="eyebrow" {...reveal}>
-            {profile.role} · {profile.location}
-          </motion.p>
-          <motion.h1 {...reveal} transition={{ duration: 0.6, ease, delay: 0.1 }}>
-            I build fluid{" "}
+          <Star className="d-star-1" />
+          <Squiggle className="d-squiggle-1" />
+          <Hatch className="d-hatch-1" />
+
+          <motion.h1 {...reveal}>
+            <span className="line">
+              Hi, I'm{" "}
+              <span className="avatar rough">
+                <img src="/avatar.png" alt="Portrait of Elavarasan" width="400" height="410" />
+                <span className="avatar-note" aria-hidden="true">
+                  that's me!
+                  <Arrow className="avatar-arrow" delay={0.9} />
+                </span>
+              </span>{" "}
+              Elavarasan!
+            </span>
+            <span className="line">
+              <span className="soft">I'm a</span> Frontend Engineer <span className="soft">at</span>
+            </span>
+            <span className="line">
+              <span className="accent">
+                <Underline delay={0.7}>Facilio.</Underline>
+              </span>
+              <span className="pill rough">
+                <span className="pulse" aria-hidden="true" />
+                Open to work
+              </span>
+            </span>
+          </motion.h1>
+
+          <motion.p className="scribble-note" {...reveal} transition={{ duration: 0.6, ease, delay: 0.25 }}>
+            I sketch, then ship{" "}
             <span className="rotator">
               <em key={WORDS[word]}>{WORDS[word]}</em>
             </span>
-            that scale.
-          </motion.h1>
-          <motion.p className="intro" {...reveal} transition={{ duration: 0.6, ease, delay: 0.2 }}>
-            I'm {profile.name}, a frontend engineer with 4+ years on enterprise SaaS at Facilio. I own
-            frontend architecture, design systems and micro-frontends, lead feature delivery and code
-            review, and build AI products end to end.
           </motion.p>
-          <motion.div className="cta" {...reveal} transition={{ duration: 0.6, ease, delay: 0.3 }}>
-            <a className="btn primary" href="#work">
+
+          <motion.p className="intro" {...reveal} transition={{ duration: 0.6, ease, delay: 0.3 }}>
+            4+ years on enterprise SaaS. I own frontend architecture, design systems and micro-frontends, lead
+            feature delivery and code review, and build AI products end to end.
+          </motion.p>
+
+          <motion.div className="cta" {...reveal} transition={{ duration: 0.6, ease, delay: 0.4 }}>
+            <a className="btn primary rough" href="#work">
               See the work
             </a>
-            <a className="btn" href={profile.resume} target="_blank" rel="noreferrer">
+            <a className="btn rough" href={profile.resume} target="_blank" rel="noreferrer">
               Résumé (PDF)
             </a>
           </motion.div>
-          <p className="hint" aria-hidden="true">
-            Move your cursor — the background is a live WebGL fluid.
-          </p>
         </section>
 
         <section id="work" className="block">
-          <motion.h2 {...reveal}>Selected work</motion.h2>
+          <div className="heading">
+            <motion.h2 {...reveal}>
+              <Underline>Selected work</Underline>
+            </motion.h2>
+            <p className="hand" aria-hidden="true">
+              tap a card for the full story
+              <Arrow className="heading-arrow" />
+            </p>
+          </div>
           <div className="grid">
             {projects.map((p, i) => (
               <motion.button
                 key={p.id}
                 layoutId={`card-${p.id}`}
-                className={`card ${i < 2 ? "wide" : ""}`}
+                className={`card rough ${i === 0 ? "feature" : ""}`}
                 style={{ ["--hue" as string]: p.hue }}
-                onPointerMove={trackGlow}
                 onClick={() => setOpen(p)}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 30, rotate: TILTS[i % TILTS.length] }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ rotate: 0, x: -4, y: -4, transition: { duration: 0.25, ease } }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.6, ease, delay: (i % 3) * 0.08 }}
               >
-                <span className="blob" aria-hidden="true" />
-                <span className="card-context">{p.context}</span>
+                <span className="tape" aria-hidden="true" />
+                <span className="card-context">
+                  <mark>{p.context}</mark>
+                </span>
                 <span className="card-title">{p.title}</span>
                 <span className="card-tagline">{p.tagline}</span>
                 {p.pipeline && i === 0 && (
                   <span className="card-flow" aria-hidden="true">
                     {p.pipeline.map((step, n) => (
-                      <span key={step.label} style={{ ["--n" as string]: n }}>
+                      <span key={step.label} className="rough" style={{ ["--n" as string]: n }}>
                         {step.label}
                       </span>
                     ))}
                   </span>
                 )}
-                <span className="card-stack">{p.stack.slice(0, 4).join(" · ")}</span>
+                <span className="card-stack">{p.stack.slice(0, 4).join("  /  ")}</span>
                 <span className="card-open">Read case study →</span>
               </motion.button>
             ))}
@@ -140,14 +175,18 @@ export default function App() {
         </section>
 
         <section id="experience" className="block">
-          <motion.h2 {...reveal}>Experience</motion.h2>
+          <div className="heading">
+            <motion.h2 {...reveal}>
+              <Underline>Experience</Underline>
+            </motion.h2>
+          </div>
           <ol className="timeline">
             {experience.map((job) => (
               <motion.li key={job.company} {...reveal}>
-                <div className="when">{job.period}</div>
-                <div>
+                <div className="when hand">{job.period}</div>
+                <div className="job rough">
                   <h3>
-                    {job.role} <span>· {job.company}</span>
+                    {job.role} <span>@ {job.company}</span>
                   </h3>
                   <ul className="list">
                     {job.points.map((pt) => (
@@ -161,14 +200,21 @@ export default function App() {
         </section>
 
         <section id="skills" className="block">
-          <motion.h2 {...reveal}>Toolkit</motion.h2>
+          <div className="heading">
+            <motion.h2 {...reveal}>
+              <Underline>Toolkit</Underline>
+            </motion.h2>
+            <Star className="d-star-2" />
+          </div>
           <div className="skills">
             {skills.map((s) => (
               <motion.div key={s.group} className="skill-group" {...reveal}>
-                <h3>{s.group}</h3>
+                <h3 className="hand">{s.group}</h3>
                 <ul className="chips">
                   {s.items.map((it) => (
-                    <li key={it}>{it}</li>
+                    <li key={it} className="rough">
+                      {it}
+                    </li>
                   ))}
                 </ul>
               </motion.div>
@@ -177,19 +223,22 @@ export default function App() {
         </section>
 
         <section id="contact" className="block contact">
+          <Squiggle className="d-squiggle-2" />
           <motion.h2 {...reveal}>
-            Let's build something <em>fluid</em>.
+            Let's draw up something <Circled>great</Circled>.
           </motion.h2>
-          <motion.p {...reveal}>Open to Lead Frontend and Senior Frontend roles.</motion.p>
+          <motion.p className="hand" {...reveal}>
+            Open to Lead Frontend and Senior Frontend roles
+          </motion.p>
           <motion.div className="cta" {...reveal}>
-            <a className="btn primary" href={`mailto:${profile.email}`}>
+            <a className="btn primary rough" href={`mailto:${profile.email}`}>
               {profile.email}
             </a>
-            <a className="btn" href={profile.github} target="_blank" rel="noreferrer">
+            <a className="btn rough" href={profile.github} target="_blank" rel="noreferrer">
               GitHub
             </a>
             {profile.linkedin && (
-              <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">
+              <a className="btn rough" href={profile.linkedin} target="_blank" rel="noreferrer">
                 LinkedIn
               </a>
             )}
@@ -201,7 +250,7 @@ export default function App() {
         <span>
           © {YEAR} {profile.name}
         </span>
-        <span>React 19 · TypeScript · Vite · WebGL</span>
+        <span className="hand">drawn in React 19, TypeScript &amp; SVG</span>
       </footer>
 
       <AnimatePresence>{open && <CaseStudy project={open} onClose={() => setOpen(null)} />}</AnimatePresence>
