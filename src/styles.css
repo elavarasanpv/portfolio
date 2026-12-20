@@ -328,6 +328,10 @@ h1 .line {
   object-fit: cover;
   object-position: 50% 0%;
   border-radius: inherit;
+  background: #97a1aa;
+  /* if the photo ever fails, show the grey tile instead of giant alt text */
+  font-size: 0;
+  color: transparent;
   filter: grayscale(1) contrast(1.08);
   transition: filter 0.4s;
 }

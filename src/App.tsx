@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { PencilCanvas } from "./components/PencilCanvas"
+import avatar from "./assets/avatar.jpg"
 import { Logo } from "./components/Logo"
 import { CaseStudy } from "./components/CaseStudy"
 import { Arrow, Circled, Hatch, SketchDefs, Squiggle, Star, Underline } from "./components/Sketch"
@@ -82,7 +83,7 @@ export default function App() {
             <span className="line">
               Hi, I'm{" "}
               <span className="avatar rough">
-                <img src="/avatar.jpg" alt="Portrait of Elavarasan" width="400" height="400" />
+                <img src={avatar} alt="Portrait of Elavarasan" width="400" height="400" decoding="async" />
                 <span className="avatar-note" aria-hidden="true">
                   that's me!
                   <Arrow className="avatar-arrow" delay={0.9} />
