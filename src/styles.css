@@ -356,36 +356,6 @@ h1 .line {
   stroke-width: 3.2;
 }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  vertical-align: middle;
-  margin-left: 0.5em;
-  padding: 0.6em 1.1em;
-  border-radius: 999px;
-  background: var(--card);
-  font-family: var(--display);
-  font-size: clamp(15px, 0.24em, 22px);
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1;
-  transform: rotate(2deg);
-}
-.pulse {
-  width: 0.7em;
-  height: 0.7em;
-  border-radius: 50%;
-  background: var(--go);
-  box-shadow: 0 0 0 0.3em color-mix(in srgb, var(--go) 28%, transparent);
-  animation: pulse 1.8s ease-in-out infinite;
-}
-@keyframes pulse {
-  50% {
-    box-shadow: 0 0 0 0.55em color-mix(in srgb, var(--go) 0%, transparent);
-  }
-}
-
 .scribble-note {
   font-family: var(--hand);
   font-size: clamp(26px, 3.2vw, 40px);
@@ -977,11 +947,6 @@ mark {
   }
   .mail {
     font-size: 14px;
-  }
-  .pill {
-    margin: 0.9em 0 0;
-    display: flex;
-    width: fit-content;
   }
   .d-star-1 {
     top: 8px;

@@ -97,10 +97,6 @@ export default function App() {
               <span className="accent">
                 <Underline delay={0.7}>Facilio.</Underline>
               </span>
-              <span className="pill rough">
-                <span className="pulse" aria-hidden="true" />
-                Open to work
-              </span>
             </span>
           </motion.h1>
 
@@ -227,7 +223,7 @@ export default function App() {
             Let's draw up something <Circled>great</Circled>.
           </motion.h2>
           <motion.p className="hand" {...reveal}>
-            Open to Lead Frontend roles, and to independent projects I can deliver end to end
+            Have a project in mind? I take independent projects from idea to launch
           </motion.p>
           <motion.div className="cta" {...reveal}>
             <a className="btn primary rough" href={`mailto:${profile.email}`}>
