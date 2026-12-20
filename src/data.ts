@@ -4,7 +4,7 @@ export const profile = {
   location: "Chennai, India",
   email: "arasan10122000@gmail.com",
   github: "https://github.com/elavarasanpv",
-  linkedin: "", // add your LinkedIn URL here; the link appears once it is set
+  linkedin: "https://www.linkedin.com/in/elavarasan-p-19a81420a/",
   resume: "/Elavarasan_P_Lead_Frontend.pdf",
 }
 
