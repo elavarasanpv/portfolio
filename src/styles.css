@@ -177,16 +177,16 @@ a {
 .brand {
   display: inline-flex;
   align-items: flex-end;
-  gap: 6px;
+  gap: 4px;
   text-decoration: none;
 }
-.brand svg {
-  width: 46px;
-  height: 38px;
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 6;
-  stroke-linejoin: round;
+.brand b {
+  font-family: var(--hand);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 0.8;
+  color: var(--ink);
+  transform: rotate(-6deg);
   filter: url(#pencil);
 }
 .brand i {

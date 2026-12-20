@@ -51,9 +51,7 @@ export default function App() {
 
       <header className="top">
         <a href="#top" className="brand" aria-label="Home">
-          <svg viewBox="0 0 48 40" aria-hidden="true">
-            <path d="M8 31 C 4 31, 4 25, 9 22 L 21 7 C 23 4, 26 4, 28 7 L 40 22 C 44 26, 43 31, 39 31 Z" />
-          </svg>
+          <b>ep</b>
           <i />
         </a>
         <a className="mail" href={`mailto:${profile.email}`}>
