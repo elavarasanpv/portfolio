@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { PencilCanvas } from "./components/PencilCanvas"
+import { Logo } from "./components/Logo"
 import { CaseStudy } from "./components/CaseStudy"
 import { Arrow, Circled, Hatch, SketchDefs, Squiggle, Star, Underline } from "./components/Sketch"
 import { experience, profile, projects, skills, type Project } from "./data"
@@ -51,8 +52,7 @@ export default function App() {
 
       <header className="top">
         <a href="#top" className="brand" aria-label="Home">
-          <b>ep</b>
-          <i />
+          <Logo />
         </a>
         <a className="mail" href={`mailto:${profile.email}`}>
           {profile.email}
@@ -82,7 +82,7 @@ export default function App() {
             <span className="line">
               Hi, I'm{" "}
               <span className="avatar rough">
-                <img src="/avatar.png" alt="Portrait of Elavarasan" width="400" height="410" />
+                <img src="/avatar.jpg" alt="Portrait of Elavarasan" width="400" height="400" />
                 <span className="avatar-note" aria-hidden="true">
                   that's me!
                   <Arrow className="avatar-arrow" delay={0.9} />
@@ -113,7 +113,8 @@ export default function App() {
 
           <motion.p className="intro" {...reveal} transition={{ duration: 0.6, ease, delay: 0.3 }}>
             4+ years on enterprise SaaS. I own frontend architecture, design systems and micro-frontends, lead
-            feature delivery and code review, and build AI products end to end.
+            feature delivery and code review, and build AI products end to end. Also available for independent
+            projects: idea, design, build and launch.
           </motion.p>
 
           <motion.div className="cta" {...reveal} transition={{ duration: 0.6, ease, delay: 0.4 }}>
@@ -226,7 +227,7 @@ export default function App() {
             Let's draw up something <Circled>great</Circled>.
           </motion.h2>
           <motion.p className="hand" {...reveal}>
-            Open to Lead Frontend and Senior Frontend roles
+            Open to Lead Frontend roles, and to independent projects I can deliver end to end
           </motion.p>
           <motion.div className="cta" {...reveal}>
             <a className="btn primary rough" href={`mailto:${profile.email}`}>
