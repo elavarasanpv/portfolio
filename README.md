@@ -28,4 +28,4 @@ All text lives in [`src/data.ts`](src/data.ts): profile links, projects and case
 
 ## Deploy
 
-Hosted on Vercel. Import this repo at vercel.com/new; Vite is detected automatically.
+Hosted on Netlify. Build settings live in `netlify.toml`; every push to `main` redeploys.
