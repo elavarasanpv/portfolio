@@ -19,6 +19,8 @@ export type Project = {
   approach: string[]
   outcome: string[]
   pipeline?: { label: string; detail: string }[]
+  /** Full-width card that shows its pipeline on the front. */
+  wide?: boolean
 }
 
 export const projects: Project[] = [
@@ -89,6 +91,37 @@ export const projects: Project[] = [
     outcome: ["Admin and teacher experiences in one product", "AI features built into everyday workflows"],
   },
   {
+    id: "thanjozmart",
+    title: "Thanjoz Mart Delivery",
+    tagline: "Fresh meat and groceries delivered in rural Tamil Nadu. Four apps, built solo.",
+    stack: ["React Native (Expo)", "NestJS", "Supabase", "TypeScript monorepo", "React admin"],
+    hue: "#ff6b57",
+    context: "Independent project · idea to launch, solo",
+    wide: true,
+    problem:
+      "Small-town shops had no way to take orders online, and big delivery apps don't serve their area. The product needed a customer app, a shop and rider app, an admin panel and the backend behind them, working on patchy rural networks and in Tamil.",
+    approach: [
+      "One TypeScript monorepo (pnpm + Turborepo): customer app and partner app in React Native with Expo, admin panel in React, API in NestJS, and a shared package for schemas and rules.",
+      "An order state machine shared by every app. Only the API can move an order forward, each move is validated, and every change is written to a history table.",
+      "Supabase Postgres with row-level security, so customers, shops and riders can each read only their own data. 70 database migrations.",
+      "Voice search in Tamil, English or a mix: the app records a clip and the server turns it into a catalogue search, with rate limits to control cost.",
+      "Built for weak networks: cached data that survives restarts, live rider location with background tracking, delivery slots, offers and push notifications.",
+    ],
+    outcome: [
+      "Customer and partner Android apps, admin panel and API, all from one codebase",
+      "Designed, built, deployed and tested end to end by one person",
+      "Cash on delivery and UPI, order tracking, ratings and in-app support",
+    ],
+    pipeline: [
+      { label: "Order", detail: "Customer picks items and a delivery slot, pays by UPI or cash on delivery." },
+      { label: "Shop", detail: "The nearest shop is assigned and accepts; the customer can still cancel until then." },
+      { label: "Pack", detail: "Shop cuts, weighs and packs. Groceries skip straight to ready." },
+      { label: "Rider", detail: "A rider is assigned and can be re-assigned by admin if needed." },
+      { label: "On the way", detail: "Live location is shared with the customer on a map." },
+      { label: "Delivered", detail: "Order closes; failed deliveries, returns and refunds have their own paths." },
+    ],
+  },
+  {
     id: "mfe",
     title: "Micro-Frontend Platform",
     tagline: "Ship product modules independently inside one host app.",
@@ -147,6 +180,15 @@ export const experience = [
     ],
   },
   {
+    company: "Thanjoz Mart",
+    role: "Independent Developer, Mobile and Full-Stack",
+    period: "2026",
+    points: [
+      "Built a delivery platform solo: two React Native apps, a React admin panel and a NestJS API.",
+      "Owned everything from product design and database schema to deployment and field testing.",
+    ],
+  },
+  {
     company: "Paperhint",
     role: "Co-builder, Full-Stack and AI",
     period: "2026",
@@ -162,5 +204,6 @@ export const skills = [
   { group: "Architecture", items: ["Micro-frontends", "Module Federation", "Design systems", "Vite", "State management"] },
   { group: "Quality", items: ["WCAG 2.2", "i18n and RTL", "Core Web Vitals", "Code review", "CI/CD"] },
   { group: "AI", items: ["LLM integration", "Multi-agent pipelines", "RAG / pgvector", "Gemini", "OpenAI", "Claude Code"] },
-  { group: "Backend", items: ["Node.js", "Express", "Supabase", "PostgreSQL", "WebSockets"] },
+  { group: "Mobile", items: ["React Native", "Expo", "Expo Router", "Push notifications", "Maps and live location"] },
+  { group: "Backend", items: ["Node.js", "NestJS", "Express", "Supabase", "PostgreSQL", "WebSockets"] },
 ]

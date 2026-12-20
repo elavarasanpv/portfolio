@@ -565,6 +565,16 @@ h2 {
   grid-column: span 2;
   grid-row: span 2;
 }
+.card.wide {
+  grid-column: 1 / -1;
+  min-height: 0;
+}
+.card.wide .card-title {
+  font-size: clamp(28px, 3.4vw, 44px);
+}
+.card.wide .card-flow {
+  padding: 14px 0 10px;
+}
 .tape {
   position: absolute;
   top: -12px;

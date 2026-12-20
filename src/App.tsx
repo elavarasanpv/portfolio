@@ -142,7 +142,7 @@ export default function App() {
               <motion.button
                 key={p.id}
                 layoutId={`card-${p.id}`}
-                className={`card rough ${i === 0 ? "feature" : ""}`}
+                className={`card rough ${i === 0 ? "feature" : ""} ${p.wide ? "wide" : ""}`}
                 style={{ ["--hue" as string]: p.hue }}
                 onClick={() => setOpen(p)}
                 initial={{ opacity: 0, y: 30, rotate: TILTS[i % TILTS.length] }}
@@ -157,7 +157,7 @@ export default function App() {
                 </span>
                 <span className="card-title">{p.title}</span>
                 <span className="card-tagline">{p.tagline}</span>
-                {p.pipeline && i === 0 && (
+                {p.pipeline && (i === 0 || p.wide) && (
                   <span className="card-flow" aria-hidden="true">
                     {p.pipeline.map((step, n) => (
                       <span key={step.label} className="rough" style={{ ["--n" as string]: n }}>
