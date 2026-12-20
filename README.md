@@ -28,4 +28,4 @@ All text lives in [`src/data.ts`](src/data.ts): profile links, projects and case
 
 ## Deploy
 
-Hosted on Netlify. Build settings live in `netlify.toml`; every push to `main` redeploys.
+Live at https://elavarasanp.netlify.app — hosted on Netlify. Build settings live in `netlify.toml`; every push to `main` redeploys.
